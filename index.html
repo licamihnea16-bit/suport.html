@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPTIC_SUPPORT_SYSTEM v3.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .error-alert { @apply bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-4; }
+        .solution-box { @apply bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mb-4; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .diag-btn { @apply bg-slate-200 p-3 rounded hover:bg-slate-300 transition-all font-bold text-sm text-slate-700; }
+    </style>
+</head>
+<body class="bg-slate-100 font-sans text-slate-800">
+
+    <nav class="bg-red-700 text-white p-4 shadow-xl sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <span class="font-black tracking-tighter text-xl underline">OPTIC_SUPPORT_LOGIC_UNIT</span>
+            <span class="text-xs opacity-70">SUPORT TEHNIC & GESTIONARE RECLAMAȚII</span>
+        </div>
+    </nav>
+
+    <div class="container mx-auto flex flex-col md:flex-row gap-6 p-6">
+        
+        <aside class="md:w-1/4 space-y-2">
+            <button onclick="openTab('diag')" class="w-full text-left p-4 bg-white shadow rounded font-bold hover:bg-red-50">🚨 DIAGNOZĂ RECLAMAȚII</button>
+            <button onclick="openTab('progresive')" class="w-full text-left p-4 bg-white shadow rounded font-bold hover:bg-blue-50">👓 GHID PROGRESIVE</button>
+            <button onclick="openTab('tolerante')" class="w-full text-left p-4 bg-white shadow rounded font-bold hover:bg-orange-50">📏 TOLERANȚE (ISO)</button>
+            <button onclick="openTab('tratamente')" class="w-full text-left p-4 bg-white shadow rounded font-bold hover:bg-purple-50">✨ DEFECTE TRATAMENTE</button>
+        </aside>
+
+        <main class="md:w-3/4 bg-white p-8 rounded shadow-lg">
+
+            <div id="diag" class="tab-content active">
+                <h2 class="text-2xl font-bold text-red-700 mb-6 uppercase border-b-2 border-red-700 pb-2">Diagnosticare Simptome Client</h2>
+                
+                <div class="space-y-6">
+                    <div class="tech-card border p-4 rounded bg-slate-50">
+                        <h3 class="font-bold text-lg text-slate-900 underline">Simptom: "Văd deformat/podeaua e strâmbă"</h3>
+                        <p class="text-sm my-2 italic">Cauză probabilă: Astigmatism nou sau axă greșită.</p>
+                        <div class="solution-box">
+                            <strong>Acțiune:</strong> Verificați transpunerea. Dacă cilindrul este mare, creierul are nevoie de 1-2 săptămâni (neuro-adaptare). Verificați unghiul pantoscopic (rama să nu fie prea dreaptă).
+                        </div>
+                    </div>
+
+                    <div class="tech-card border p-4 rounded bg-slate-50">
+                        <h3 class="font-bold text-lg text-slate-900 underline">Simptom: "Mă doare capul după 30 min"</h3>
+                        <p class="text-sm my-2 italic">Cauză probabilă: Centraj greșit (Efect prismatic).</p>
+                        <div class="error-alert">
+                            <strong>Regulă de aur:</strong> Verificați dacă DP (distanța pupilară) din rețetă corespunde cu montajul. Un montaj descentrat la dioptrii mari "trage" de mușchii oculari.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="progresive" class="tab-content">
+                <h2 class="text-2xl font-bold text-blue-700 mb-6 uppercase border-b-2 border-blue-700 pb-2">Adaptarea la Lentile Progresive</h2>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="p-4 border rounded bg-blue-50">
+                        <h4 class="font-bold">Zone Visuale:</h4>
+                        <ul class="list-disc ml-5 text-sm space-y-2">
+                            <li><strong>Distanță:</strong> Partea superioară.</li>
+                            <li><strong>Intermediar:</strong> Canalul de progresie (calculator).</li>
+                            <li><strong>Aproape:</strong> Partea inferioară (necesită coborârea privirii, NU a capului).</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 border rounded bg-blue-50">
+                        <h4 class="font-bold">Erori de măsurare:</h4>
+                        <p class="text-sm">Dacă H (înălțimea) e prea mică, clientul va lăsa capul mult pe spate ca să poată citi.</p>
+                    </div>
+                </div>
+                
+            </div>
+
+            <div id="tolerante" class="tab-content">
+                <h2 class="text-2xl font-bold text-orange-700 mb-6 uppercase border-b-2 border-orange-700 pb-2">Toleranțe Admisibile (ISO 8980)</h2>
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="bg-orange-700 text-white">
+                            <th class="p-2 border">Dioptrie Sferică</th>
+                            <th class="p-2 border">Toleranță (Dpt)</th>
+                            <th class="p-2 border">Toleranță Axă</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="p-2 border">0.00 - 0.75</td><td class="p-2 border">± 0.12</td><td class="p-2 border">± 7°</td></tr>
+                        <tr><td class="p-2 border">0.75 - 4.00</td><td class="p-2 border">± 0.12</td><td class="p-2 border">± 3°</td></tr>
+                        <tr><td class="p-2 border">4.00 - 6.00</td><td class="p-2 border">± 0.18</td><td class="p-2 border">± 2°</td></tr>
+                    </tbody>
+                </table>
+                <p class="text-xs mt-4">*Dacă rețeta e +1.00 și lentila măsoară +1.12, reclamația este tehnic nefondată conform normelor europene.</p>
+            </div>
+
+            <div id="tratamente" class="tab-content">
+                <h2 class="text-2xl font-bold text-purple-700 mb-6 uppercase border-b-2 border-purple-700 pb-2">Ghid Identificare Defecte</h2>
+                <div class="space-y-4 text-sm">
+                    <div class="p-3 border-l-4 border-purple-500 bg-purple-50">
+                        <strong>Crizarea (Cracking):</strong> Rețea de linii fine. Cauză: Expunere la căldură extremă (bord mașină, saună). **NU e defect de fabricație.**
+                    </div>
+                    <div class="p-3 border-l-4 border-purple-500 bg-purple-50">
+                        <strong>Delaminarea:</strong> Stratul AR se cojește ca o peliculă. Cauză: Defect de depunere în vid. **Se acceptă în garanție.**
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        function openTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
