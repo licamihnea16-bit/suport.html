@@ -3,115 +3,165 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OPTIC_SUPPORT_SYSTEM v3.0</title>
+    <title>OPTIC_MASTER_ULTIMATUM_v6.0</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        .error-alert { @apply bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-4; }
-        .solution-box { @apply bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mb-4; }
-        .tab-content { display: none; }
-        .tab-content.active { display: block; }
-        .diag-btn { @apply bg-slate-200 p-3 rounded hover:bg-slate-300 transition-all font-bold text-sm text-slate-700; }
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;600;900&display=swap');
+        :root { --neon-blue: #00f2ff; --warning: #facc15; --danger: #ff4d4d; }
+        body { font-family: 'Outfit', sans-serif; background: #020617; color: #e2e8f0; }
+        .module-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        .glass-card { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); border-radius: 1rem; padding: 1.5rem; transition: 0.3s; }
+        .glass-card:hover { border-color: var(--neon-blue); box-shadow: 0 0 20px rgba(0, 242, 255, 0.2); }
+        .formula { font-family: 'JetBrains Mono', monospace; background: #000; padding: 10px; border-radius: 5px; color: var(--neon-blue); font-size: 0.85rem; }
+        .tab-btn { @apply px-4 py-2 rounded-full border border-slate-700 text-xs font-bold transition-all hover:bg-slate-700; }
+        .active-tab { @apply bg-blue-600 border-blue-400 text-white shadow-lg shadow-blue-500/30; }
     </style>
 </head>
-<body class="bg-slate-100 font-sans text-slate-800">
+<body class="p-4 md:p-8">
 
-    <nav class="bg-red-700 text-white p-4 shadow-xl sticky top-0 z-50">
-        <div class="container mx-auto flex justify-between items-center">
-            <span class="font-black tracking-tighter text-xl underline">OPTIC_SUPPORT_LOGIC_UNIT</span>
-            <span class="text-xs opacity-70">SUPORT TEHNIC & GESTIONARE RECLAMAȚII</span>
+    <header class="flex flex-col md:flex-row justify-between items-end mb-10 border-b border-slate-800 pb-6 gap-4">
+        <div>
+            <h1 class="text-5xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">OPTIC MASTER <span class="text-white text-lg font-light tracking-widest">ULTIMATUM</span></h1>
+            <p class="text-slate-500 font-mono text-xs uppercase mt-2">v6.0 // High-Precision Optical Intelligence System</p>
         </div>
-    </nav>
+        <div class="flex gap-2" id="main-nav">
+            <button onclick="showPage('engine')" class="tab-btn active-tab">⚙️ ENGINE</button>
+            <button onclick="showPage('kb')" class="tab-btn">📚 KNOWLEDGE BASE</button>
+            <button onclick="showPage('complaints')" class="tab-btn">⚖️ COMPLAINTS OPS</button>
+            <button onclick="showPage('adjustment')" class="tab-btn">🛠️ ADJUSTMENT</button>
+        </div>
+    </header>
 
-    <div class="container mx-auto flex flex-col md:flex-row gap-6 p-6">
-        
-        <aside class="md:w-1/4 space-y-2">
-            <button onclick="openTab('diag')" class="w-full text-left p-4 bg-white shadow rounded font-bold hover:bg-red-50">🚨 DIAGNOZĂ RECLAMAȚII</button>
-            <button onclick="openTab('progresive')" class="w-full text-left p-4 bg-white shadow rounded font-bold hover:bg-blue-50">👓 GHID PROGRESIVE</button>
-            <button onclick="openTab('tolerante')" class="w-full text-left p-4 bg-white shadow rounded font-bold hover:bg-orange-50">📏 TOLERANȚE (ISO)</button>
-            <button onclick="openTab('tratamente')" class="w-full text-left p-4 bg-white shadow rounded font-bold hover:bg-purple-50">✨ DEFECTE TRATAMENTE</button>
-        </aside>
-
-        <main class="md:w-3/4 bg-white p-8 rounded shadow-lg">
-
-            <div id="diag" class="tab-content active">
-                <h2 class="text-2xl font-bold text-red-700 mb-6 uppercase border-b-2 border-red-700 pb-2">Diagnosticare Simptome Client</h2>
-                
-                <div class="space-y-6">
-                    <div class="tech-card border p-4 rounded bg-slate-50">
-                        <h3 class="font-bold text-lg text-slate-900 underline">Simptom: "Văd deformat/podeaua e strâmbă"</h3>
-                        <p class="text-sm my-2 italic">Cauză probabilă: Astigmatism nou sau axă greșită.</p>
-                        <div class="solution-box">
-                            <strong>Acțiune:</strong> Verificați transpunerea. Dacă cilindrul este mare, creierul are nevoie de 1-2 săptămâni (neuro-adaptare). Verificați unghiul pantoscopic (rama să nu fie prea dreaptă).
-                        </div>
-                    </div>
-
-                    <div class="tech-card border p-4 rounded bg-slate-50">
-                        <h3 class="font-bold text-lg text-slate-900 underline">Simptom: "Mă doare capul după 30 min"</h3>
-                        <p class="text-sm my-2 italic">Cauză probabilă: Centraj greșit (Efect prismatic).</p>
-                        <div class="error-alert">
-                            <strong>Regulă de aur:</strong> Verificați dacă DP (distanța pupilară) din rețetă corespunde cu montajul. Un montaj descentrat la dioptrii mari "trage" de mușchii oculari.
-                        </div>
-                    </div>
+    <main id="page-engine" class="page-content">
+        <div class="module-grid">
+            <div class="glass-card">
+                <h3 class="text-blue-400 font-bold mb-4 uppercase tracking-wider text-sm">Distanta Vertex & Putere Efectivă</h3>
+                <div class="space-y-3">
+                    <input id="v-dpt" type="number" step="0.25" placeholder="Dioptrie Ochelar" class="w-full bg-slate-900 border border-slate-700 p-2 rounded text-sm outline-none">
+                    <input id="v-dist" type="number" placeholder="Distanță Vertex (mm) - standard 12" class="w-full bg-slate-900 border border-slate-700 p-2 rounded text-sm outline-none">
+                    <button onclick="calcVertex()" class="w-full bg-blue-600 py-2 rounded font-bold hover:bg-blue-500">CALCULEAZĂ PUTEREA ÎN CORNEE</button>
+                    <div id="v-res" class="formula text-center">Rezultat: --</div>
                 </div>
             </div>
 
-            <div id="progresive" class="tab-content">
-                <h2 class="text-2xl font-bold text-blue-700 mb-6 uppercase border-b-2 border-blue-700 pb-2">Adaptarea la Lentile Progresive</h2>
-                <div class="grid md:grid-cols-2 gap-4">
-                    <div class="p-4 border rounded bg-blue-50">
-                        <h4 class="font-bold">Zone Visuale:</h4>
-                        <ul class="list-disc ml-5 text-sm space-y-2">
-                            <li><strong>Distanță:</strong> Partea superioară.</li>
-                            <li><strong>Intermediar:</strong> Canalul de progresie (calculator).</li>
-                            <li><strong>Aproape:</strong> Partea inferioară (necesită coborârea privirii, NU a capului).</li>
+            <div class="glass-card">
+                <h3 class="text-emerald-400 font-bold mb-4 uppercase tracking-wider text-sm">Estimator Grosime (Săgeată)</h3>
+                <div class="space-y-3">
+                    <input id="s-diam" type="number" placeholder="Diametru Lentilă (mm)" class="w-full bg-slate-900 border border-slate-700 p-2 rounded text-sm outline-none">
+                    <input id="s-dpt" type="number" step="0.25" placeholder="Dioptrie (Sferă)" class="w-full bg-slate-900 border border-slate-700 p-2 rounded text-sm outline-none">
+                    <input id="s-index" type="number" step="0.01" placeholder="Indice (ex: 1.67)" class="w-full bg-slate-900 border border-slate-700 p-2 rounded text-sm outline-none">
+                    <button onclick="calcSagitta()" class="w-full bg-emerald-600 py-2 rounded font-bold hover:bg-emerald-500">ESTIMEAZĂ GROSIME CENTRU/MARGINE</button>
+                    <div id="s-res" class="formula text-center">Săgeată: -- mm</div>
+                </div>
+            </div>
+
+            <div class="glass-card border-l-4 border-yellow-500">
+                <h3 class="text-yellow-500 font-bold mb-4 uppercase tracking-wider text-sm">Control Calitate (ISO Standards)</h3>
+                <div class="text-[10px] space-y-2 text-slate-400">
+                    <div class="flex justify-between border-b border-slate-800 pb-1"><span>Sphere +/- 0.00 to 6.00</span> <span>Tol: ±0.12D</span></div>
+                    <div class="flex justify-between border-b border-slate-800 pb-1"><span>Sphere > 6.00</span> <span>Tol: ±2%</span></div>
+                    <div class="flex justify-between border-b border-slate-800 pb-1"><span>Cylinder < 0.75</span> <span>Tol: ±5°</span></div>
+                    <div class="flex justify-between border-b border-slate-800 pb-1"><span>Cylinder > 1.50</span> <span>Tol: ±2°</span></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section id="page-kb" class="page-content hidden">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="glass-card col-span-2">
+                <h2 class="text-2xl font-bold mb-6 text-white">Enciclopedia Tehnică</h2>
+                <div class="space-y-6">
+                    <div>
+                        <h4 class="text-blue-400 font-bold">1. Aberații de Ordin Înalt (HOA)</h4>
+                        <p class="text-sm leading-relaxed text-slate-300">Sunt distorsiuni complexe (Coma, Trefoil, Sfericitate) care nu pot fi corectate cu lentile standard. Clienții cu pupile largi noaptea se plâng de "halouri". <br><strong>Soluție:</strong> Lentile i.Scription (Zeiss) sau DRP (Hoya) bazate pe wavefront.</p>
+                    </div>
+                    <div>
+                        <h4 class="text-blue-400 font-bold">2. Diferența Materialelor (In-Depth)</h4>
+                        <ul class="text-xs space-y-2 mt-2">
+                            <li><strong>CR-39:</strong> Cel mai stabil termic. Cel mai mic indice de reflexie internă.</li>
+                            <li><strong>Poly (1.59):</strong> Tenacitate maximă, dar claritate periferică slabă (Abbe 30). Sensibil la solvenți.</li>
+                            <li><strong>MR Series:</strong> (1.6, 1.67, 1.74) Polimeri uretanici. Echilibru ideal între densitate și rezistență mecanică.</li>
                         </ul>
                     </div>
-                    <div class="p-4 border rounded bg-blue-50">
-                        <h4 class="font-bold">Erori de măsurare:</h4>
-                        <p class="text-sm">Dacă H (înălțimea) e prea mică, clientul va lăsa capul mult pe spate ca să poată citi.</p>
-                    </div>
                 </div>
-                
             </div>
-
-            <div id="tolerante" class="tab-content">
-                <h2 class="text-2xl font-bold text-orange-700 mb-6 uppercase border-b-2 border-orange-700 pb-2">Toleranțe Admisibile (ISO 8980)</h2>
-                <table class="w-full text-sm">
-                    <thead>
-                        <tr class="bg-orange-700 text-white">
-                            <th class="p-2 border">Dioptrie Sferică</th>
-                            <th class="p-2 border">Toleranță (Dpt)</th>
-                            <th class="p-2 border">Toleranță Axă</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr><td class="p-2 border">0.00 - 0.75</td><td class="p-2 border">± 0.12</td><td class="p-2 border">± 7°</td></tr>
-                        <tr><td class="p-2 border">0.75 - 4.00</td><td class="p-2 border">± 0.12</td><td class="p-2 border">± 3°</td></tr>
-                        <tr><td class="p-2 border">4.00 - 6.00</td><td class="p-2 border">± 0.18</td><td class="p-2 border">± 2°</td></tr>
-                    </tbody>
-                </table>
-                <p class="text-xs mt-4">*Dacă rețeta e +1.00 și lentila măsoară +1.12, reclamația este tehnic nefondată conform normelor europene.</p>
-            </div>
-
-            <div id="tratamente" class="tab-content">
-                <h2 class="text-2xl font-bold text-purple-700 mb-6 uppercase border-b-2 border-purple-700 pb-2">Ghid Identificare Defecte</h2>
-                <div class="space-y-4 text-sm">
-                    <div class="p-3 border-l-4 border-purple-500 bg-purple-50">
-                        <strong>Crizarea (Cracking):</strong> Rețea de linii fine. Cauză: Expunere la căldură extremă (bord mașină, saună). **NU e defect de fabricație.**
+            <div class="glass-card">
+                <h4 class="text-red-400 font-bold mb-4 uppercase">Anatomia Reclamației</h4>
+                <div class="space-y-4 text-xs">
+                    <div class="p-2 bg-slate-800 rounded">
+                        <strong>Diplopia (Vedere dublă):</strong> Verifică descentrarea verticală (Prisma Verticală). Ochiul nu poate compensa mai mult de 0.5Δ.
                     </div>
-                    <div class="p-3 border-l-4 border-purple-500 bg-purple-50">
-                        <strong>Delaminarea:</strong> Stratul AR se cojește ca o peliculă. Cauză: Defect de depunere în vid. **Se acceptă în garanție.**
+                    <div class="p-2 bg-slate-800 rounded">
+                        <strong>Anisometropia:</strong> Diferență mare de dioptrie între ochi (>2.00D). Produce imagini de dimensiuni diferite (Aniseiconie).
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
 
-        </main>
-    </div>
+    <section id="page-complaints" class="page-content hidden">
+        <div class="glass-card bg-red-900/10 border-red-900/50">
+            <h2 class="text-xl font-bold text-red-500 mb-6">Matrix de Rezolvare Reclamații</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-4">
+                    <button onclick="getScript('blur-dist')" class="w-full text-left p-3 bg-slate-800 rounded hover:bg-red-800 transition">"Văd în ceață la distanță" (Progresive)</button>
+                    <button onclick="getScript('field-narrow')" class="w-full text-left p-3 bg-slate-800 rounded hover:bg-red-800 transition">"Câmpul de citit este prea îngust"</button>
+                    <button onclick="getScript('headache')" class="w-full text-left p-3 bg-slate-800 rounded hover:bg-red-800 transition">"Mă strânge în spate la urechi și mă doare capul"</button>
+                </div>
+                <div id="script-output" class="p-6 bg-slate-950 rounded-xl border border-red-500/30 font-mono text-sm min-h-[200px]">
+                    Selectați o problemă pentru a genera protocolul de verificare și scriptul de răspuns.
+                </div>
+            </div>
+        </div>
+    </section>
 
     <script>
-        function openTab(tabId) {
-            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-            document.getElementById(tabId).classList.add('active');
+        function showPage(pageId) {
+            document.querySelectorAll('.page-content').forEach(p => p.classList.add('hidden'));
+            document.getElementById('page-' + pageId).classList.remove('hidden');
+            document.querySelectorAll('#main-nav button').forEach(b => b.classList.remove('active-tab'));
+            event.target.classList.add('active-tab');
+        }
+
+        function calcVertex() {
+            let f = parseFloat(document.getElementById('v-dpt').value);
+            let d = parseFloat(document.getElementById('v-dist').value) / 1000; // in metri
+            if(!f || !d) return;
+            let fc = f / (1 - (d * f));
+            document.getElementById('v-res').innerText = `Putere în cornee: ${fc.toFixed(2)} D`;
+        }
+
+        function calcSagitta() {
+            let r = parseFloat(document.getElementById('s-diam').value) / 2;
+            let p = Math.abs(parseFloat(document.getElementById('s-dpt').value));
+            let n = parseFloat(document.getElementById('s-index').value);
+            if(!r || !p || !n) return;
+            let radius = ((n - 1) * 1000) / p; // aproximare radius curbura
+            let sag = radius - Math.sqrt(Math.pow(radius, 2) - Math.pow(r, 2));
+            document.getElementById('s-res').innerText = `Grosime estimată: ${sag.toFixed(2)} mm`;
+        }
+
+        const scripts = {
+            'blur-dist': {
+                diag: "Montaj prea înalt (H). Clientul privește prin zona de intermediar când se uită la distanță.",
+                action: "Verificați pupila în raport cu gravura de distanță. Coborâți rama prin ajustarea pernițelor.",
+                speak: "Domnule/Doamnă, zona de claritate pentru distanță este situată în partea de sus. Dacă rama stă puțin prea sus pe nas, privirea intră direct în zona de tranziție. Vom ajusta suportul nazal pentru a coborî centrul optic cu 1-2 mm."
+            },
+            'field-narrow': {
+                diag: "Distanță vertex prea mare sau înclinație pantoscopică insuficientă.",
+                action: "Apropiați rama de ochi (curbați brațele) și măriți unghiul panto la 10-12 grade.",
+                speak: "Câmpul vizual funcționează ca o gaură a cheii: cu cât ochiul este mai aproape de lentilă, cu atât câmpul de vedere devine mai larg. Vom regla rama pentru a fi mai aproape de față, ceea ce va deschide zonele laterale de citit."
+            }
+        };
+
+        function getScript(id) {
+            const s = scripts[id];
+            document.getElementById('script-output').innerHTML = `
+                <span class="text-yellow-500">[DIAGNOZĂ]:</span> ${s.diag}<br><br>
+                <span class="text-blue-500">[ACȚIUNE]:</span> ${s.action}<br><br>
+                <span class="text-green-500">[SCRIPT CLIENT]:</span><br>"${s.speak}"
+            `;
         }
     </script>
 </body>
